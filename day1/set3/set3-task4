@@ -1,0 +1,184 @@
+
+package day1.hexaware;
+
+
+class PatientQueue {
+
+    int[] queue;
+    int front, rear, size, capacity;
+
+    PatientQueue(int capacity) {
+
+        this.capacity = capacity;
+        queue = new int[capacity];
+
+        front = 0;
+        rear = -1;
+        size = 0;
+    }
+
+   
+    void enqueue(int patientId) {
+
+        if (size == capacity) {
+            System.out.println("Queue is full");
+            return;
+        }
+
+        rear = (rear + 1) % capacity;
+        queue[rear] = patientId;
+        size++;
+
+        System.out.println(patientId + " added to queue");
+    }
+
+    void dequeue() {
+
+        if (size == 0) {
+            System.out.println("Queue is empty");
+            return;
+        }
+
+        System.out.println(queue[front] + " served");
+
+        front = (front + 1) % capacity;
+        size--;
+    }
+
+   
+    void display() {
+
+        System.out.print("Walk-in Queue: ");
+
+        for (int i = 0; i < size; i++) {
+
+            System.out.print(queue[(front + i) % capacity] + " ");
+        }
+
+        System.out.println();
+    }
+}
+
+
+
+class PatientStack {
+
+    int[] stack;
+    int top;
+    int capacity;
+
+    PatientStack(int capacity) {
+
+        this.capacity = capacity;
+        stack = new int[capacity];
+
+        top = -1;
+    }
+
+
+    void push(int patientId) {
+
+        if (top == capacity - 1) {
+            System.out.println("Stack is full");
+            return;
+        }
+
+        stack[++top] = patientId;
+
+        System.out.println(patientId + " viewed");
+    }
+
+       void pop() {
+
+        if (top == -1) {
+            System.out.println("Stack is empty");
+            return;
+        }
+
+        System.out.println(stack[top--] + " removed from history");
+    }
+
+  
+    void peek() {
+
+        if (top == -1) {
+            System.out.println("No history available");
+            return;
+        }
+
+        System.out.println("Recently viewed: " + stack[top]);
+    }
+
+ 
+    void display() {
+
+        System.out.print("Recent History: ");
+
+        for (int i = top; i >= 0; i--) {
+
+            System.out.print(stack[i] + " ");
+        }
+
+        System.out.println();
+    }
+}
+
+
+
+public class set3_task4 {
+
+    public static void main(String[] args) {
+
+      
+        PatientQueue q = new PatientQueue(5);
+
+        System.out.println("WALK-IN TOKEN QUEUE");
+
+        q.enqueue(101);
+        q.enqueue(102);
+        q.enqueue(103);
+
+        q.display();
+
+        q.dequeue();
+
+        q.display();
+
+
+       
+        PatientStack s = new PatientStack(5);
+
+        System.out.println("\nRECENT PATIENT HISTORY");
+
+        s.push(101);
+        s.push(102);
+        s.push(103);
+
+        s.display();
+
+        s.peek();
+
+        s.pop();
+
+        s.display();
+    }
+}
+
+Output:
+WALK-IN TOKEN QUEUE
+101 added to queue
+102 added to queue
+103 added to queue
+Walk-in Queue: 101 102 103 
+101 served
+Walk-in Queue: 102 103 
+
+RECENT PATIENT HISTORY
+101 viewed
+102 viewed
+103 viewed
+Recent History: 103 102 101 
+Recently viewed: 103
+103 removed from history
+Recent History: 102 101 
+
