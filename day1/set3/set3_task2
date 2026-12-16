@@ -1,0 +1,201 @@
+
+package day1.hexaware;
+
+class Appointment {
+
+    int patientId;
+    String urgency;
+    int arrivalTime;
+
+    Appointment(int patientId, String urgency, int arrivalTime) {
+        this.patientId = patientId;
+        this.urgency = urgency;
+        this.arrivalTime = arrivalTime;
+    }
+}
+
+public class set3_task2 {
+
+    static int selectionSwaps = 0;
+    static int quickSwaps = 0;
+
+  
+    public static boolean compare(Appointment a, Appointment b) {
+
+        int u1 = getPriority(a.urgency);
+        int u2 = getPriority(b.urgency);
+
+        if (u1 != u2) {
+            return u1 < u2;
+        }
+
+        return a.arrivalTime < b.arrivalTime;
+    }
+
+    
+    public static int getPriority(String urgency) {
+
+        if (urgency.equals("HIGH"))
+            return 1;
+
+        else if (urgency.equals("MEDIUM"))
+            return 2;
+
+        else
+            return 3;
+    }
+
+   
+    public static void swap(Appointment[] a, int i, int j) {
+
+        Appointment temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
+    }
+
+   
+    public static void selectionSort(Appointment[] a) {
+
+        int n = a.length;
+
+        for (int i = 0; i < n - 1; i++) {
+
+            int min = i;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (compare(a[j], a[min])) {
+                    min = j;
+                }
+            }
+
+            if (min != i) {
+                swap(a, i, min);
+                selectionSwaps++;
+            }
+        }
+    }
+
+   
+    public static void quickSort(Appointment[] a, int low, int high) {
+
+        if (low < high) {
+
+            int pivot = partition(a, low, high);
+
+            quickSort(a, low, pivot - 1);
+            quickSort(a, pivot + 1, high);
+        }
+    }
+
+    
+    public static int partition(Appointment[] a, int low, int high) {
+
+        Appointment pivot = a[high];
+
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (compare(a[j], pivot)) {
+
+                i++;
+
+                if (i != j) {
+                    swap(a, i, j);
+                    quickSwaps++;
+                }
+            }
+        }
+
+        if (i + 1 != high) {
+            swap(a, i + 1, high);
+            quickSwaps++;
+        }
+
+        return i + 1;
+    }
+
+   
+    public static void display(Appointment[] a) {
+
+        for (Appointment p : a) {
+
+            int hours = p.arrivalTime / 100;
+            int minutes = p.arrivalTime % 100;
+
+            System.out.println(
+                p.patientId + "  " +
+                p.urgency + "  " +
+                String.format("%02d:%02d", hours, minutes)
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Appointment[] appointments = {
+
+            new Appointment(101, "LOW", 1030),
+            new Appointment(102, "HIGH", 915),
+            new Appointment(103, "MEDIUM", 945),
+            new Appointment(104, "HIGH", 830),
+            new Appointment(105, "LOW", 900)
+        };
+
+        Appointment[] a1 = appointments.clone();
+        Appointment[] a2 = appointments.clone();
+
+       
+        long start1 = System.nanoTime();
+
+        selectionSort(a1);
+
+        long end1 = System.nanoTime();
+
+        
+        long start2 = System.nanoTime();
+
+        quickSort(a2, 0, a2.length - 1);
+
+        long end2 = System.nanoTime();
+
+        double selectionTime = (end1 - start1) ;
+        double quickTime = (end2 - start2) ;
+
+        System.out.println("SELECTION SORT");
+        display(a1);
+
+        System.out.println("\nQUICK SORT");
+        display(a2);
+
+        System.out.println("\nPERFORMANCE COMPARISON");
+
+        System.out.println("Selection Sort Swaps: " + selectionSwaps);
+        System.out.println("Quick Sort Swaps: " + quickSwaps);
+
+        System.out.println("Selection Sort Time: " + selectionTime + " ns");
+        System.out.println("Quick Sort Time: " + quickTime + " ns");
+    }
+}
+
+Output:
+SELECTION SORT
+104  HIGH  08:30
+102  HIGH  09:15
+103  MEDIUM  09:45
+105  LOW  09:00
+101  LOW  10:30
+
+QUICK SORT
+104  HIGH  08:30
+102  HIGH  09:15
+103  MEDIUM  09:45
+105  LOW  09:00
+101  LOW  10:30
+
+PERFORMANCE COMPARISON
+Selection Sort Swaps: 2
+Quick Sort Swaps: 6
+Selection Sort Time: 19700.0 ns
+Quick Sort Time: 5800.0 ns
