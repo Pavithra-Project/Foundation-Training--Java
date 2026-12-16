@@ -1,0 +1,135 @@
+
+package day1.hexaware;
+
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class set3_task5 {
+
+    
+    static class Appointment {
+
+        String name;
+        int start;
+        int end;
+
+        Appointment(String name, int start, int end) {
+            this.name = name;
+            this.start = start;
+            this.end = end;
+        }
+    }
+
+    public static void sort(Appointment[] a) {
+        Arrays.sort(a, Comparator.comparingInt(p -> p.end));
+    }
+
+    
+    public static int dp(Appointment[] a) {
+
+        int n = a.length;
+        sort(a);
+
+        int[] dp = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+
+            int prev = 0;
+
+            for (int j = i - 2; j >= 0; j--) {
+
+                if (a[j].end <= a[i - 1].start) {
+                    prev = j + 1;
+                    break;
+                }
+            }
+
+            int include = 1 + dp[prev];
+            int exclude = dp[i - 1];
+
+            dp[i] = Math.max(include, exclude);
+        }
+
+        return dp[n];
+    }
+
+    
+    public static int greedy(Appointment[] a) {
+
+        sort(a);
+
+        int count = 0;
+        int lastEnd = -1;
+
+        for (int i = 0; i < a.length; i++) {
+
+            if (a[i].start >= lastEnd) {
+                count++;
+                lastEnd = a[i].end;
+            }
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+
+        Appointment[] appointments = {
+
+            new Appointment("A1", 900, 1000),
+            new Appointment("A2", 900, 930),
+            new Appointment("A3", 930, 1030),
+            new Appointment("A4", 1000, 1100),
+            new Appointment("A5", 1030, 1130),
+            new Appointment("A6", 1100, 1200)
+        };
+
+        Appointment[] a1 = appointments.clone();
+        Appointment[] a2 = appointments.clone();
+
+        long start1 = System.nanoTime();
+        int dpResult = dp(a1);
+        long end1 = System.nanoTime();
+
+        long start2 = System.nanoTime();
+        int greedyResult = greedy(a2);
+        long end2 = System.nanoTime();
+
+        double dpTime = (end1 - start1) / 1_000_000.0;
+        double greedyTime = (end2 - start2) / 1_000_000.0;
+
+        System.out.println("DYNAMIC PROGRAMMING");
+        System.out.println("Maximum Appointments: " + dpResult);
+        System.out.println("Time: " + dpTime + " ms");
+
+        System.out.println("\nGREEDY APPROACH");
+        System.out.println("Maximum Appointments: " + greedyResult);
+        System.out.println("Time: " + greedyTime + " ms");
+
+        System.out.println("\nCOMPARISON");
+
+        if (dpResult == greedyResult) {
+            System.out.println("Both approaches give the same result.");
+        }
+
+        if (dpTime < greedyTime) {
+            System.out.println("DP is faster in this run.");
+        } else {
+            System.out.println("Greedy is faster in this run.");
+        }
+    }
+}
+
+
+Output:
+DYNAMIC PROGRAMMING
+Maximum Appointments: 3
+Time: 13.9182 ms
+
+GREEDY APPROACH
+Maximum Appointments: 3
+Time: 0.0082 ms
+
+COMPARISON
+Both approaches give the same result.
+Greedy is faster in this run.
