@@ -1,0 +1,51 @@
+
+package day1.hexaware;
+
+import java.util.*;
+import java.io.File;
+
+public class set1_task3 {
+
+    public static void main(String[] args) throws Exception {
+
+        File file = new File("src/day1/hexaware/Order.csv");
+        Scanner sc = new Scanner(file);
+
+        sc.nextLine(); 
+
+        HashSet<String> set = new HashSet<>();
+
+        while (sc.hasNextLine()) {
+
+            String line = sc.nextLine();
+            String data[] = line.split(",");
+
+            int orderId = Integer.parseInt(data[0].replace("\"","").trim());
+            int customerId = Integer.parseInt(data[1].replace("\"", "").trim());
+
+            double amount = Double.parseDouble(data[2].replace("\"", "").trim());
+
+            String createdAt = data[3].replace("\"", "").trim();
+
+            String key = customerId + "|" + amount + "|" + createdAt;
+
+            if (set.contains(key)) {
+
+                System.out.println("Duplicate Order Found: " + orderId);
+
+            }
+            else {
+
+                set.add(key);
+
+            }
+        }
+
+       
+    }
+}
+
+
+Output:
+Duplicate Order Found: 1003
+
