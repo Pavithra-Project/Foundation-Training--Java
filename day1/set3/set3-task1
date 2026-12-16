@@ -1,0 +1,145 @@
+
+package day1.hexaware;
+
+class Patient {
+
+    int patientId;
+    String patientName;
+
+    Patient(int patientId, String patientName) {
+        this.patientId = patientId;
+        this.patientName = patientName;
+    }
+}
+
+public class set3_task1 {
+
+    
+    public static int linearSearch(Patient[] patients, int id) {
+
+        for (int i = 0; i < patients.length; i++) {
+
+            if (patients[i].patientId == id) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    
+    public static int binarySearch(Patient[] patients, int id) {
+
+        int low = 0;
+        int high = patients.length - 1;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            if (patients[mid].patientId == id) {
+                return mid;
+            }
+
+            else if (patients[mid].patientId < id) {
+                low = mid + 1;
+            }
+
+            else {
+                high = mid - 1;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        int n = 20000;
+        int lookups = 1000;
+
+        Patient[] patients = new Patient[n];
+
+        
+        for (int i = 0; i < n; i++) {
+
+            patients[i] = new Patient(
+                1000 + i,
+                "Patient" + i
+            );
+        }
+
+        
+        int[] searchIds = new int[lookups];
+
+        for (int i = 0; i < lookups; i++) {
+            searchIds[i] = 1000 + i;
+        }
+
+        
+        long start1 = System.nanoTime();
+
+        int linearFound = 0;
+
+        for (int id : searchIds) {
+
+            if (linearSearch(patients, id) != -1) {
+                linearFound++;
+            }
+        }
+
+        long end1 = System.nanoTime();
+
+        
+        long start2 = System.nanoTime();
+
+        int binaryFound = 0;
+
+        for (int id : searchIds) {
+
+            if (binarySearch(patients, id) != -1) {
+                binaryFound++;
+            }
+        }
+
+        long end2 = System.nanoTime();
+
+       
+        double linearTime = (end1 - start1);
+        double binaryTime = (end2 - start2) ;
+
+       
+        System.out.println("Total Patients: " + n);
+        System.out.println("Total Lookups: " + lookups);
+
+        System.out.println("\nLinear Search");
+        System.out.println("Patients Found: " + linearFound);
+        System.out.println("Time: " + linearTime + " ms");
+
+        System.out.println("\nBinary Search");
+        System.out.println("Patients Found: " + binaryFound);
+        System.out.println("Time: " + binaryTime + " ms");
+
+        System.out.println("\nPerformance Comparison");
+
+        if (linearTime > binaryTime) {
+            System.out.println("Binary Search is faster.");
+        } else {
+            System.out.println("Linear Search is faster in this run.");
+        }
+    }
+}
+
+Total Patients: 20000
+Total Lookups: 1000
+
+Linear Search
+Patients Found: 1000
+Time: 3997700.0 ns
+
+Binary Search
+Patients Found: 1000
+Time: 713900.0 ns
+
+Performance Comparison
+Binary Search is faster.
