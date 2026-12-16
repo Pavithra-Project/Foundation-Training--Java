@@ -1,0 +1,95 @@
+package day2.hexaware;
+
+
+
+class ManualReviewQueue {
+
+    int queue[] = new int[5];
+
+    int front = -1;
+    int rear = -1;
+
+  
+    void enqueue(int transactionId) {
+
+        if (rear == queue.length - 1) {
+            System.out.println("Queue is full");
+            return;
+        }
+
+        if (front == -1) {
+            front = 0;
+        }
+
+        rear++;
+
+        queue[rear] = transactionId;
+
+        System.out.println(transactionId + " added for review");
+    }
+
+   
+    void dequeue() {
+
+        if (front == -1 || front > rear) {
+            System.out.println("Queue is empty");
+            return;
+        }
+
+        System.out.println(
+            "Reviewing transaction: " + queue[front]
+        );
+
+        front++;
+    }
+
+  
+    void display() {
+
+        if (front == -1 || front > rear) {
+            System.out.println("Queue is empty");
+            return;
+        }
+
+        for (int i = front; i <= rear; i++) {
+            System.out.print(queue[i] + " ");
+        }
+
+        System.out.println();
+    }
+}
+
+public class set2_task4 {
+
+    public static void main(String args[]) {
+
+        ManualReviewQueue q = new ManualReviewQueue();
+
+        q.enqueue(101);
+        q.enqueue(102);
+        q.enqueue(103);
+
+        System.out.println("Review backlog:");
+        q.display();
+
+        q.dequeue();
+
+        System.out.println("Remaining backlog:");
+        q.display();
+    }
+}
+
+
+Output
+
+101 added for review
+102 added for review
+103 added for review
+Review backlog:
+101 102 103 
+Reviewing transaction: 101
+Remaining backlog:
+102 103 
+
+
+
