@@ -1,0 +1,43 @@
+
+package day1.hexaware;
+
+import java.util.HashSet;
+
+public class set3_task3 {
+
+    public static void main(String[] args) {
+
+        int[] patientIds = {101, 102, 101, 103, 102};
+
+        String[] slots = {
+            "09:00",
+            "10:00",
+            "09:00",
+            "11:00",
+            "10:00"
+        };
+
+        HashSet<String> bookedSlots = new HashSet<>();
+
+        for (int i = 0; i < patientIds.length; i++) {
+
+            String key = patientIds[i] + "-" + slots[i];
+
+            if (bookedSlots.contains(key)) {
+
+                System.out.println(
+                    "Double booking detected: Patient "
+                    + patientIds[i] + " at " + slots[i]
+                );
+
+            } else {
+
+                bookedSlots.add(key);
+            }
+        }
+    }
+}
+
+Output:
+Double booking detected: Patient 101 at 09:00
+Double booking detected: Patient 102 at 10:00
