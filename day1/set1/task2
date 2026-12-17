@@ -95,7 +95,7 @@ public class set1_task2 {
 
         Scanner sc = new Scanner(file);
 
-        sc.nextLine(); // Skip header
+        sc.nextLine(); 
 
         ArrayList<Order> list = new ArrayList<>();
 
