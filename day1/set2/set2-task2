@@ -111,3 +111,21 @@ Merge Sort:
 101 | 2026-12-10T10:30 | 500.0
 103 | 2026-12-10T10:30 | 800.0
 105 | 2026-12-09T09:15 | 600.0
+
+Complexity		Insertion Sort		Merge Sort
+Best case		O(n)				O(n log n)
+Average case	O(n²)				O(n log n)
+Worst case		O(n²)				O(n log n)
+Space			O(1)				O(n)
+Stability		Stable				Stable
+
+Stability:
+
+A stable sorting algorithm maintains the original order of elements having equal sorting values.
+
+For example, transactions 102 and 105 have the same posting timestamp. After sorting, transaction 102 still appears before transaction 105.
+
+Justification:
+- Insertion Sort is suitable for small or nearly sorted transaction lists.
+- Merge Sort is suitable for large transaction lists because it provides O(n log n) time complexity.
+- Both algorithms are stable, which helps maintain transaction order when timestamps are equal.
