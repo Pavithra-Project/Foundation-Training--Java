@@ -138,3 +138,13 @@ No circular dependency.
 
 After adding Order -> Pricing:
 Circular dependency detected!
+
+Short explanation of algorithm choices
+1. Directed Graph: Represents dependencies between microservices.
+2. Adjacency List: Stores the outgoing dependencies of each service.
+3. BFS (Kahn's Algorithm): Uses indegree to generate a valid deployment order.
+4. Queue: Processes services whose indegree is zero.
+5. Indegree Array: Tracks how many dependencies each service has.
+6. DFS: Traverses the graph to detect circular dependencies.
+7. Visited Array: Prevents revisiting already explored services.
+8. Recursion Path Array: Detects a back edge, which indicates a cycle.
