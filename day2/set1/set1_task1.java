@@ -105,3 +105,8 @@ Electronics Clothing Books Accessories Beauty Furniture Groceries Gaming Mobiles
 
 Postorder Traversal:
 Beauty Accessories Books Clothing Gaming Kitchen Laptops Toys Sports Watches Shoes Mobiles Groceries Furniture Electronics 
+
+Tree Traversal Orders:
+1. Inorder (LNR): Left → Node → Right
+2. Preorder (NLR): Node → Left → Right
+3. Postorder (LRN): Left → Right → Node
