@@ -42,3 +42,12 @@ Output:
 Busiest 3-hour window:
 From hour 8 to hour 11
 Maximum requests: 660
+
+
+Short explanation of algorithm choices
+1. Sliding Window: Finds the maximum sum of consecutive 3-hour periods.
+2. Initial Window: Calculates the sum of the first 3 elements.
+3. Remove Element: Subtracts the element leaving the window.
+4. Add Element: Adds the next element entering the window.
+5. Maximum Sum: Stores the highest request count.
+6. Start Variable: Tracks the starting position of the busiest window.
