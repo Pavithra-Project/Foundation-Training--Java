@@ -159,3 +159,7 @@ Performance Comparison:
 Custom Hash Table: 23.8049 ms
 Built-in HashMap: 14.318 ms
 
+The custom hash table successfully stores and retrieves SKU details using separate chaining to handle collisions. 
+Java's built-in HashMap provides the same functionality with less implementation effort.
+In this sample run, HashMap lookup was faster, but actual performance depends on the system and test conditions.
+
