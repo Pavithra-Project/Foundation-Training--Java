@@ -85,3 +85,11 @@ public class set2_task3 {
 Output:
 DUPLICATE TRANSACTIONS
 Duplicate: ACC101, 500.0, Amazon
+
+Why HashMap?
+
+HashMap provides O(1) average-time complexity for searching and inserting elements. It avoids comparing every transaction with every other transaction.
+
+Time Complexity: O(n) average.
+
+Space Complexity: O(n).
