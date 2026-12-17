@@ -91,5 +91,40 @@ Reviewing transaction: 101
 Remaining backlog:
 102 103 
 
+1. Queue – Manual Review Backlog
+
+Queue follows FIFO (First In, First Out).
+
+enqueue() adds a transaction to the rear.
+
+dequeue() removes the transaction from the front.
+
+display() shows the pending transactions.
+
+If the queue is full or empty, appropriate messages are displayed.
+
+2. Stack – Reverse Last Adjustment
+
+Stack follows LIFO (Last In, First Out).
+
+push() adds a new adjustment.
+
+pop() removes the most recent adjustment to reverse it.
+
+peek() displays the latest adjustment without removing it.
+
+If the stack is full or empty, appropriate messages are displayed.
+
+Time Complexity:
+
+Enqueue: O(1)
+
+Dequeue: O(1)
+
+Push: O(1)
+
+Pop: O(1)
+
+Space Complexity: O(n) for both data structures.
 
 
