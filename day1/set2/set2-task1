@@ -76,3 +76,13 @@ Position: 100
 Linear Search
 Linear Search Comparisons: 100
 Position: 100
+
+Binary Search
+Best Case Comparisons: 1
+Average Case Comparisons: 16
+Worst Case Comparisons: 17
+
+Linear Search
+Best Case Comparisons: 1
+Average Case Comparisons: 50001
+Worst Case Comparisons: 100000
