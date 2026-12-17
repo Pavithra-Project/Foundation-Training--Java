@@ -1,4 +1,3 @@
-
 package day1.hexaware;
 
 public class set1_task5 {
