@@ -161,3 +161,14 @@ Binary Search
 1200.0
 2026-12-13
 Binary Search Time: 2232000 ns
+
+Number of Comparisons
+For the search key 1007:
+- Linear Search: 5 comparisons.
+- Binary Search: 4 comparisons.
+Linear search checked five elements sequentially, whereas binary search found the order using four comparisons.
+
+Explanation
+Based on the comparison results, binary search performed better than linear search. Linear search required 5 comparisons, while binary search required only 4 comparisons to find Order ID 1007.
+
+Binary search is faster for large, sorted datasets because it eliminates half of the remaining elements in each iteration, whereas linear search checks elements one by one.
