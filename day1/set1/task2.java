@@ -220,6 +220,58 @@ Built-in Sort
 1006 - 900.0
 1008 - 750.0
 
+1. Bubble Sort – First Three Passes
+Initial Array:
+
+[3000, 4500, 2500, 2200]
+
+Pass 1:
+- Compare 3000 and 4500 → Swap.
+- Compare 3000 and 2500 → No swap.
+- Compare 2500 and 2200 → No swap.
+Array after Pass 1:
+
+[4500, 3000, 2500, 2200]
+
+Pass 2:
+- Compare 4500 and 3000 → No swap.
+- Compare 3000 and 2500 → No swap.
+Array after Pass 2:
+
+[4500, 3000, 2500, 2200]
+
+Pass 3:
+
+- Compare 4500 and 3000 → No swap.
+
+Array after Pass 3:
+
+[4500, 3000, 2500, 2200]
+2. Merge Sort – First Three Stages
+Initial Array:
+
+[3000, 4500, 2500, 2200]
+
+Stage 1 – Divide into two halves:
+       [3000, 4500, 2500, 2200]
+                 |       |
+        [3000, 4500]   [2500, 2200]
+
+
+Stage 2 – Divide into individual elements:
+       [3000] [4500]   [2500] [2200]
+
+
+Stage 3 – Sort and merge:
+       [4500, 3000]   [2500, 2200]
+                 |      |
+          [4500, 3000, 2500, 2200]
+
+
+Final Sorted Array:
+
+[4500, 3000, 2500, 2200]
+
 Execution Time Comparison
 Bubble Sort: 6000 ns
 Merge Sort: 6300 ns
