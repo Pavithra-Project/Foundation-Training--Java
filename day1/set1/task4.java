@@ -148,3 +148,9 @@ Undo: Order 1002 edited
 Built-in Queue
 Dispatch: 1001
 Dispatch: 1002
+
+    Custom vs Built-in Comparison
+- Custom Stack: Requires manual array management and overflow/underflow checks.
+- Built-in Stack: Provides ready-made stack operations.
+- Custom Queue: Uses a circular array to reuse available space.
+- Built-in Queue: Uses Java's collection framework and reduces manual implementation.
