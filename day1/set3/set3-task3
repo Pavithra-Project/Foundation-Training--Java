@@ -41,3 +41,18 @@ public class set3_task3 {
 Output:
 Double booking detected: Patient 101 at 09:00
 Double booking detected: Patient 102 at 10:00
+
+Explanation
+This program detects duplicate appointment bookings using HashSet.
+
+1. Two arrays are created: one stores patient IDs and another stores appointment times.
+
+2. A HashSet is created to store unique patient-slot combinations.
+
+3. The patient ID and appointment time are combined into a single key using +.
+
+4. The contains() method checks whether the same patient has already booked the same time slot.
+
+5. If the key already exists, a double booking message is displayed. Otherwise, the key is added to the HashSet using add().
+
+Output: The program detects duplicate bookings for Patient 101 at 09:00 and Patient 102 at 10:00.
