@@ -143,3 +143,9 @@ Time: 713900.0 ns
 
 Performance Comparison
 Binary Search is faster.
+
+Compare both searches
+For searching patient ID 1003:
+Algorithm	Comparisons
+Linear Search	4
+Binary Search	12
