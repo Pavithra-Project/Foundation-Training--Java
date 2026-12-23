@@ -1,0 +1,15 @@
+Abstract – EventPro: Event Management System
+
+EventPro is an event management system designed to simplify and organize the process of managing events, venues, attendees, tickets, and vendor bookings.
+The system provides a structured approach to maintaining event-related information and managing the relationships between different entities.
+
+The system includes modules for venue management, event management, attendee management, ticket management, vendor management, and vendor booking.
+It maintains details such as event dates, venue capacity, ticket prices, attendee information, and vendor service costs.
+A relational database is designed using MySQL to store and manage this information efficiently. 
+Primary keys, foreign keys, and constraints are used to maintain data integrity and establish relationships between the database tables.
+
+Java is used for application development, while JDBC provides connectivity between the Java application and the MySQL database.
+The system supports CRUD (Create, Read, Update, and Delete) operations, enabling users to manage event-related records efficiently.
+
+The main objective of EventPro is to provide a reliable, organized, and efficient solution for event management while reducing manual work,
+avoiding unnecessary data duplication, and ensuring consistent data management.
